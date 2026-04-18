@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday Betu ❤️</title>
+
+<style>
+body{
+  margin:0;
+  font-family:'Segoe UI';
+  background: linear-gradient(120deg,#ff758c,#ff7eb3,#fad0c4);
+  color:white;
+  text-align:center;
+  overflow:hidden;
+}
+.page{display:none;height:100vh;width:100vw;}
+.active{
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+}
+h1{font-size:65px;text-shadow:0 0 20px rgba(255,255,255,0.9);}
+h2{
+  font-size:52px;
+  max-width:900px;
+  line-height:1.5;
+  padding:20px;
+  white-space: pre-line;
+  animation: kissGlow 1.5s infinite alternate;
+}
+@keyframes kissGlow{
+  from{ text-shadow:0 0 10px #fff,0 0 20px pink; }
+  to{ text-shadow:0 0 25px #fff,0 0 45px red; }
+}
+img{
+  width:40vw;
+  max-width:540px;
+  border-radius:15px;
+  box-shadow:0 0 40px rgba(255,255,255,0.8);
+}
+button{
+  padding:18px 40px;
+  font-size:22px;
+  border:none;
+  border-radius:40px;
+  background:white;
+  color:#ff4e8a;
+  cursor:pointer;
+  margin-top:20px;
+  box-shadow:0 0 20px rgba(255,255,255,0.6);
+}
+#countdown{font-size:55px;margin-top:10px;}
+.heart{
+ position:fixed;
+ bottom:-20px;
+ font-size:22px;
+ animation:float 6s linear infinite;
+}
+@keyframes float{
+ 0%{transform:translateY(0);}
+ 100%{transform:translateY(-110vh);}
+}
+#noBtn{position:absolute;}
+video{width:100vw;height:100vh;object-fit:cover;}
+canvas{position:absolute;top:0;left:0;}
+</style>
+</head>
+
+<body>
+
+<audio id="birthdaySong" loop>
+ <source src="birthday.mpeg" type="audio/mpeg">
+</audio>
+
+<audio id="romanticSong" loop>
+ <source src="romantic.mpeg" type="audio/mpeg">
+</audio>
+
+<!-- PAGE 1 -->
+<div id="page1" class="page active">
+<h1>Happy Birthday Betu ❤️</h1>
+<img src="countdown.jpeg">
+<button onclick="playBirthday()">🎂 Click Here</button>
+<h2 id="countdown"></h2>
+<button onclick="startSurprise()">Tap Here ❤️</button>
+</div>
+
+<!-- PAGE 2 -->
+<div id="page2" class="page">
+<h1>💌</h1>
+<h2 id="quoteBox"></h2>
+<button onclick="nextQuote()">I LOVE YOU BETU 💝</button>
+</div>
+
+<!-- PAGE 3 -->
+<div id="page3" class="page">
+<h1>Will you be mine forever? 💍</h1>
+<button onclick="playVideo()">YES 💖</button>
+<button id="noBtn">NO 😜</button>
+</div>
+
+<!-- PAGE 4 -->
+<div id="page4" class="page">
+<video id="loveVideo">
+  <source src="video.mp4" type="video/mp4">
+</video>
+</div>
+
+<!-- PAGE 5 -->
+<div id="page5" class="page">
+<h1>I Knew It 😍</h1>
+<h2>I Love You Soo Much Betu ❤️😍❤️Wishing You a very Happy Birthday MY LOVE ❤️😍</h2>
+<h3>Missing you soo much I hope next year hum sath me celebrate kare.</h3>
+<canvas id="fireworks"></canvas>
+</div>
+
+<script>
+function playBirthday(){
+  document.getElementById("birthdaySong").play();
+}
+
+setInterval(()=>{
+ let h=document.createElement("div");
+ h.className="heart";
+ h.innerHTML="❤️";
+ h.style.left=Math.random()*100+"vw";
+ document.body.appendChild(h);
+ setTimeout(()=>h.remove(),6000);
+},400);
+
+var target=new Date("April 26, 2026 00:00:00").getTime();
+setInterval(()=>{
+ let now=new Date().getTime();
+ let diff=target-now;
+ let d=Math.floor(diff/(1000*60*60*24));
+ let h=Math.floor((diff%(1000*60*60*24))/(1000*60*60));
+ let m=Math.floor((diff%(1000*60*60))/(1000*60));
+ let s=Math.floor((diff%(1000*60))/1000);
+ document.getElementById("countdown").innerHTML=d+"d "+h+"h "+m+"m "+s+"s";
+},1000);
+
+function showPage(id){
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+}
+
+const quotes=[
+"You are my today and all my tomorrows ❤️💋\n\nFrom the moment you came into my life, everything started feeling brighter and more beautiful.\n\nYour smile is my favourite view,\nYour laugh is my favourite sound,\nAnd your love is my favourite place to live. 💞\n\nThis countdown is not just for your birthday…\nIt’s a countdown to celebrating the most special person of my life. ❤️💋",
+"Every love story is beautiful, but ours is my favourite 💞",
+"You are my safest place and biggest adventure 💖",
+"I still get butterflies every time I see you 🦋",
+"Before you, love was just a word.\nAfter you, love became my whole world. 💖\n\nYou are the reason I smile without reason,\nThe reason my heart feels safe and happy. 💓\n\nOn your birthday, I don’t just want to celebrate you…\nI want to celebrate us. 🥰\n\nSo today I have only one question… 💍\nWill you stay with me forever? 💋❤️"
+];
+
+let q=0;
+
+function startSurprise(){
+  let bday=document.getElementById("birthdaySong");
+  let romantic=document.getElementById("romanticSong");
+  bday.pause();
+  bday.currentTime=0;
+  romantic.play();
+  showPage("page2");
+}
+
+function nextQuote(){
+ if(q<quotes.length){
+   document.getElementById("quoteBox").innerText=quotes[q++];
+ } else showPage("page3");
+}
+
+let no=document.getElementById("noBtn");
+no.onmouseover=()=>{
+ no.style.top=Math.random()*80+"vh";
+ no.style.left=Math.random()*80+"vw";
+}
+
+function playVideo(){
+  let romantic=document.getElementById("romanticSong");
+  romantic.pause();
+  romantic.currentTime=0;
+  showPage("page4");
+  let v=document.getElementById("loveVideo");
+  v.play();
+  v.onended=()=>{
+    showPage("page5");
+    romantic.play();
+    fireworks();
+  }
+}
+
+function fireworks(){
+ let c=document.getElementById("fireworks");
+ let ctx=c.getContext("2d");
+ c.width=window.innerWidth;
+ c.height=window.innerHeight;
+ setInterval(()=>{
+   ctx.beginPath();
+   ctx.arc(Math.random()*c.width,Math.random()*c.height,5,0,6.28);
+   ctx.fillStyle="white";
+   ctx.fill();
+ },100);
+}
+</script>
+
+</body>
+</html>
